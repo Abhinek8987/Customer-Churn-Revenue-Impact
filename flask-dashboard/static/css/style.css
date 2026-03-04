@@ -1,0 +1,393 @@
+/* Global Enterprise Theme Variables */
+:root {
+    --bg-color: #0a0a0f;
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.4);
+    --panel-bg: rgba(19, 21, 29, 0.8);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-light: rgba(255, 255, 255, 0.05);
+    --hover-bg: rgba(59, 130, 246, 0.08);
+    --hover-border: rgba(59, 130, 246, 0.3);
+    --table-header-bg: #0f172a;
+    --table-text: #cbd5e1;
+    --input-bg: #141724;
+    --btn-primary-bg: #3b82f6;
+    --chart-grid: rgba(255, 255, 255, 0.05);
+    --tooltip-bg: rgba(15, 23, 42, 0.9);
+}
+
+[data-theme="light"] {
+    --bg-color: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --panel-bg: rgba(241, 245, 249, 0.9);
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-light: rgba(0, 0, 0, 0.05);
+    --hover-bg: rgba(59, 130, 246, 0.08);
+    --hover-border: rgba(59, 130, 246, 0.4);
+    --table-header-bg: #e2e8f0;
+    --table-text: #334155;
+    --input-bg: #ffffff;
+    --btn-primary-bg: #2563eb;
+    --chart-grid: rgba(0, 0, 0, 0.05);
+    --tooltip-bg: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 12-Column Grid System */
+.enterprise-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.col-span-12 {
+    grid-column: span 12;
+}
+
+.col-span-8 {
+    grid-column: span 8;
+}
+
+.col-span-6 {
+    grid-column: span 6;
+}
+
+.col-span-4 {
+    grid-column: span 4;
+}
+
+.col-span-3 {
+    grid-column: span 3;
+}
+
+/* Responsive Grid Adjustments */
+@media (max-width: 1200px) {
+    .col-span-3 {
+        grid-column: span 6;
+    }
+
+    .col-span-4 {
+        grid-column: span 6;
+    }
+
+    .col-span-8 {
+        grid-column: span 12;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-span-3 {
+        grid-column: span 12;
+    }
+
+    .col-span-4 {
+        grid-column: span 12;
+    }
+
+    .col-span-6 {
+        grid-column: span 12;
+    }
+
+    .col-span-7 {
+        grid-column: span 12;
+    }
+
+    .col-span-5 {
+        grid-column: span 12;
+    }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+    background: var(--panel-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--border-light) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.glass-card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--hover-border) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Navbar */
+.navbar.glass-panel {
+    border-bottom: 1px solid var(--border-light) !important;
+    z-index: 1030;
+}
+
+/* Upload Page */
+.upload-container {
+    max-width: 650px;
+    width: 100%;
+}
+
+.upload-input {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    border: 2px dashed rgba(75, 85, 99, 0.6) !important;
+    transition: all 0.3s ease;
+    border-radius: 16px;
+}
+
+.upload-input:hover {
+    border-color: #3b82f6 !important;
+    background-color: rgba(59, 130, 246, 0.05) !important;
+}
+
+/* Chart Containers */
+.chart-container {
+    min-height: 350px;
+    border-radius: 12px;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+}
+
+/* Generic Dark Containers */
+.bg-dark {
+    background-color: transparent !important;
+}
+
+.theme-table {
+    background-color: transparent !important;
+    border-color: var(--border-light);
+}
+
+/* Sticky Header Table Fixes */
+.table-responsive {
+    max-height: 400px;
+    /* Force internal scrolling */
+    overflow-y: auto;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #3b4261 #1e2235;
+}
+
+.theme-table th {
+    background-color: var(--table-header-bg) !important;
+    color: var(--text-secondary) !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.theme-table td {
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--table-text) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: var(--hover-bg) !important;
+    transition: background-color 0.2s ease;
+}
+
+.table-responsive::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #1e2235;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background-color: #3b4261;
+    border-radius: 4px;
+}
+
+/* Text Colors */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.text-light {
+    color: var(--text-primary) !important;
+}
+
+/* Utilities */
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .5;
+    }
+}
+
+/* DataTables Theme Variables Overrides */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 0.375rem 0.75rem;
+}
+
+.dataTables_wrapper .dataTables_length select:focus,
+.dataTables_wrapper .dataTables_filter input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    margin-top: 1rem;
+    color: var(--text-secondary) !important;
+}
+
+.page-item.disabled .page-link {
+    background-color: var(--input-bg);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.page-item .page-link {
+    background-color: var(--panel-bg);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.page-item.active .page-link {
+    background-color: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+}
+
+table.dataTable.theme-table tbody tr.bg-danger {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+table.dataTable thead .sorting:before,
+table.dataTable thead .sorting:after,
+table.dataTable thead .sorting_asc:before,
+table.dataTable thead .sorting_asc:after,
+table.dataTable thead .sorting_desc:before,
+table.dataTable thead .sorting_desc:after {
+    color: #3b82f6 !important;
+    opacity: 0.8 !important;
+}
+
+/* Custom ROI Slider */
+.custom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: #2b3047;
+    outline: none;
+    border-radius: 4px;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3b82f6;
+    cursor: pointer;
+    border: 3px solid #1e2235;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    transition: transform 0.1s;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.9);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-section {
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.fade-in-delay-1 {
+    animation-delay: 0.1s;
+}
+
+.fade-in-delay-2 {
+    animation-delay: 0.2s;
+}
+
+.fade-in-delay-3 {
+    animation-delay: 0.3s;
+}
+
+.fade-in-delay-4 {
+    animation-delay: 0.4s;
+}
+
+.shadow-glow {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.2);
+}
+
+/* DataTables Export Buttons Dark Styling */
+.dt-buttons .dt-button {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #cbd5e1 !important;
+    border-radius: 6px !important;
+    padding: 4px 12px !important;
+    font-size: 0.85rem !important;
+    transition: all 0.2s;
+    margin-right: 8px !important;
+}
+
+.dt-buttons .dt-button:hover {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    color: #fff !important;
+}

@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Dashbard - Customer Churn</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- DataTables Bootstrap 5 CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="min-vh-100">
+
+    <nav class="navbar navbar-expand-lg glass-panel sticky-top mb-4">
+        <div class="container-fluid py-2 mx-4">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-chart-network text-primary me-2"></i>
+                Customer Intelligence
+            </a>
+            <div class="d-flex gx-3 flex-wrap">
+                <button id="themeToggleBtn" class="btn btn-outline-secondary btn-sm me-2 rounded-circle"
+                    title="Toggle Light/Dark Mode">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button id="downloadPdfBtn" class="btn btn-outline-danger btn-sm me-2 rounded-pill fw-bold">
+                    <i class="fas fa-file-pdf me-1"></i> Executive Summary
+                </button>
+                <a href="/download/highrisk" class="btn btn-primary btn-sm rounded-pill fw-bold">
+                    <i class="fas fa-file-csv me-1"></i> High Risk CSV
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="enterprise-grid fade-in-section" style="padding-bottom: 60px;" id="dashboardContent">
+
+        <!-- Data Upload History -->
+        <div class="col-span-12 d-flex justify-content-between align-items-center mb-4 p-3 glass-panel border-secondary border-opacity-25 bg-dark bg-opacity-25 rounded fade-in-section"
+            style="grid-column: span 12;">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-history text-secondary fs-4 me-3"></i>
+                <div class="text-start">
+                    <strong class="d-block text-light fw-bold">Last Dataset Uploaded</strong>
+                    <span class="text-secondary small">Date: <span class="fw-medium text-light">{{ upload_date
+                            }}</span></span>
+                </div>
+            </div>
+            <div class="text-end">
+                <span
+                    class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 me-2 py-2 px-3 fw-bold">Records:
+                    {{ total_customers }}</span>
+                <span
+                    class="badge bg-warning bg-opacity-25 text-warning border border-warning border-opacity-25 py-2 px-3 fw-bold">Missing
+                    Values Handled: {{ data_quality.missing_handled }}</span>
+            </div>
+        </div>
+
+        {% if drift_warning %}
+        <div class="col-span-12 alert d-flex align-items-center mb-4 glass-panel border-danger border-opacity-25 bg-danger bg-opacity-10 text-danger fade-in-section"
+            role="alert" style="grid-column: span 12;">
+            <i class="fas fa-exclamation-triangle fs-4 me-3"></i>
+            <div>
+                <strong>{{ drift_warning }}</strong>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if data_quality %}
+        <!-- Dataset Health Summary Panel -->
+        <div class="col-span-12 glass-card mb-4 border-info border-opacity-25 p-4 fade-in-section"
+            style="grid-column: span 12;">
+            <div class="d-flex align-items-center mb-3">
+                <i class="fas fa-database text-info fs-4 me-3"></i>
+                <h6 class="mb-0 fw-bold">Dataset Health Summary</h6>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-2 col-sm-4 border-end border-secondary border-opacity-25 text-center">
+                    <span class="d-block text-secondary small text-uppercase">Total Records</span>
+                    <strong class="text-light fs-5">{{ total_customers }}</strong>
+                </div>
+                <div class="col-md-2 col-sm-4 border-end border-secondary border-opacity-25 text-center">
+                    <span class="d-block text-secondary small text-uppercase">Features Used</span>
+                    <strong class="text-light fs-5">{{ data_quality.total_features }}</strong>
+                </div>
+                <div class="col-md-3 col-sm-4 border-end border-secondary border-opacity-25 text-center">
+                    <span class="d-block text-secondary small text-uppercase">Numeric / Categorical</span>
+                    <strong class="text-light fs-5">{{ data_quality.num_features }} / {{ data_quality.cat_features
+                        }}</strong>
+                </div>
+                <div class="col-md-3 col-sm-6 text-center">
+                    <span class="d-block text-secondary small text-uppercase">Missing Values Handled</span>
+                    <strong
+                        class="text-{% if data_quality.missing_handled == 0 %}success{% else %}warning{% endif %} fs-5">{{
+                        data_quality.missing_handled }}</strong>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if insights %}
+        <!-- Executive Insights Panel (Auto-Generated) -->
+        <div class="col-span-12 glass-card mb-5 border-primary border-opacity-25"
+            style="box-shadow: 0 8px 32px rgba(13, 110, 253, 0.1);">
+            <div
+                class="card-header bg-transparent border-bottom border-secondary border-opacity-25 py-3 d-flex align-items-center">
+                <i class="fas fa-brain text-primary fs-4 me-3"></i>
+                <h4 class="mb-0 fw-bold">AI Executive Insights Summary</h4>
+            </div>
+            <div class="card-body p-4 enterprise-grid"
+                style="padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr);">
+                <div class="row g-4 m-0 p-0" style="display: contents;">
+                    <!-- Key Findings -->
+                    <div class="col-span-7" style="grid-column: span 7;">
+                        <h6 class="text-uppercase text-muted fw-bold mb-3 small ls-1"><i
+                                class="fas fa-search-dollar me-2"></i>Critical Findings</h6>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="p-3 bg-dark bg-opacity-50 rounded border-start border-4 border-danger">
+                                <span class="d-block text-danger fw-bold mb-1 small">Key Risk</span>
+                                <span class="text-light">{{ insights.key_risk }}</span>
+                            </div>
+                            <div class="p-3 bg-dark bg-opacity-50 rounded border-start border-4 border-warning">
+                                <span class="d-block text-warning fw-bold mb-1 small">Revenue Exposure</span>
+                                <span class="text-light">{{ insights.revenue_exposure }}</span>
+                            </div>
+                            <div class="p-3 bg-dark bg-opacity-50 rounded border-start border-4 border-info">
+                                <span class="d-block text-info fw-bold mb-1 small">Lifecycle Insight</span>
+                                <span class="text-light">{{ insights.lifecycle }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Strategic Requirements -->
+                    <div class="col-span-5" style="grid-column: span 5;">
+                        <h6 class="text-uppercase text-muted fw-bold mb-3 small ls-1"><i
+                                class="fas fa-chess-knight me-2"></i>Strategic Recommendations</h6>
+                        <div
+                            class="p-4 bg-primary bg-opacity-10 rounded h-100 border border-primary border-opacity-25 d-flex flex-column">
+                            <ul class="list-unstyled mb-auto">
+                                {% for rec in insights.recommendations %}
+                                <li class="mb-3 d-flex align-items-start text-light">
+                                    <i class="fas fa-check-circle text-primary mt-1 me-2"></i>
+                                    <span>{{ rec }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            <div class="mt-4 pt-3 border-top border-primary border-opacity-25">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-chart-line text-success fs-3 me-3"></i>
+                                    <span class="text-success fw-bold">{{ insights.expected_impact }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Enhanced KPIs Row -->
+        <div class="col-span-12 fade-in-section fade-in-delay-1"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr); grid-column: span 12;">
+            <div class="col-span-3">
+                <div class="glass-card h-100 kpi-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted fw-bold mb-1 text-uppercase small">Total Customers Analysis</p>
+                                <h2 class="mb-0 fw-bolder">{{ total_customers }}</h2>
+                                <small class="text-success"><i class="fas fa-arrow-up me-1"></i>100% Processed</small>
+                            </div>
+                            <div class="p-3 bg-primary bg-opacity-10 rounded-circle">
+                                <i class="fas fa-users fs-4 text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <div class="glass-card h-100 kpi-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted fw-bold mb-1 text-uppercase small">High Priority Targets</p>
+                                <h2 class="mb-0 fw-bolder text-warning">{{ high_risk_count }}</h2>
+                                <small class="text-muted">Requires Immediate Action</small>
+                            </div>
+                            <div class="p-3 bg-warning bg-opacity-10 rounded-circle">
+                                <i class="fas fa-exclamation-triangle fs-4 text-warning"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <div class="glass-card h-100 kpi-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted fw-bold mb-1 text-uppercase small">Total Revenue at Risk</p>
+                                <h2 class="mb-0 fw-bolder text-danger">${{ revenue_at_risk }}</h2>
+                                <small class="text-danger fw-bold">Critical Risk: ${{ high_risk_revenue }}</small>
+                            </div>
+                            <div class="p-3 bg-danger bg-opacity-10 rounded-circle">
+                                <i class="fas fa-money-bill-wave fs-4 text-danger"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-3">
+                <div class="glass-card h-100 kpi-card">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted fw-bold mb-1 text-uppercase small">Potential ROI Recovery</p>
+                                <h2 class="mb-0 fw-bolder text-success" id="roiValue">$0</h2>
+                                <small class="text-muted" id="roiSubtitle">Based on 0% Retention</small>
+                            </div>
+                            <div class="p-3 bg-success bg-opacity-10 rounded-circle">
+                                <i class="fas fa-chart-line fs-4 text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enterprise Transparency & Risk Segmentation Row -->
+        <div class="col-span-12 fade-in-section fade-in-delay-2"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr); margin-bottom: 24px;">
+            <!-- Risk Segmentation -->
+            <div class="col-span-4 glass-card p-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-layer-group text-primary me-2"></i>Risk Segmentation Overview
+                </h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-borderless text-light mb-0">
+                        <thead>
+                            <tr class="text-secondary small border-bottom border-secondary border-opacity-25">
+                                <th>Risk Band</th>
+                                <th>Customers</th>
+                                <th>Exposure</th>
+                                <th>Avg CLV</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in risk_summary_data %}
+                            <tr>
+                                <td
+                                    class="fw-bold text-{% if row.Band == 'Critical' %}danger{% elif row.Band == 'High' %}warning{% elif row.Band == 'Medium' %}info{% else %}success{% endif %}">
+                                    {{ row.Band }}</td>
+                                <td>{{ row.Count }} ({{ "%.1f"|format(row.Pct) }}%)</td>
+                                <td>${{ "%.0f"|format(row.Exposure) }}</td>
+                                <td>${{ "%.0f"|format(row.AvgCLV) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pareto & Concentration -->
+            <div class="col-span-4 glass-card p-4 d-flex flex-column justify-content-center">
+                <h6 class="fw-bold mb-3"><i class="fas fa-chart-pie text-info me-2"></i>Revenue Concentration Analysis
+                </h6>
+                <div
+                    class="p-3 bg-opacity-10 bg-info rounded border border-info border-opacity-25 h-100 d-flex flex-column justify-content-evenly">
+                    <p class="mb-2 text-light fw-medium lh-base"><i class="fas fa-info-circle text-info me-2"></i>{{
+                        pareto_insight }}</p>
+                    <p class="mb-0 text-light fw-medium lh-base border-top border-info border-opacity-25 pt-2"><i
+                            class="fas fa-exclamation-circle text-warning me-2"></i>{{ risk_concentration_insight }}</p>
+                </div>
+            </div>
+
+            <!-- Model Training -->
+            <div class="col-span-4 glass-card p-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-microchip text-success me-2"></i>Model Training Details</h6>
+                <ul class="list-group list-group-flush bg-transparent">
+                    <li
+                        class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-2 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary small text-uppercase fw-bold">Algorithm</span>
+                        <span class="fw-bold text-success">{{ model_details.Algorithm }}</span>
+                    </li>
+                    <li
+                        class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-2 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary small text-uppercase fw-bold">Features</span>
+                        <span class="fw-bold">{{ model_details.Total_Features }}</span>
+                    </li>
+                    <li
+                        class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-2 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary small text-uppercase fw-bold">Samples (Train/Test)</span>
+                        <span class="fw-bold">{{ model_details.Training_Samples }} / {{ model_details.Test_Samples
+                            }}</span>
+                    </li>
+                    <li
+                        class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-2 d-flex justify-content-between align-items-center">
+                        <span class="text-secondary small text-uppercase fw-bold">Split Ratio</span>
+                        <span class="fw-bold">{{ model_details.Split_Ratio }}</span>
+                    </li>
+                    <li
+                        class="list-group-item bg-transparent text-light border-secondary border-opacity-25 px-0 py-1 d-flex justify-content-between align-items-center border-0">
+                        <span class="text-secondary small text-uppercase fw-bold">Validation</span>
+                        <span class="text-muted small">{{ model_details.Validation }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Model Performance & Business Impact Row -->
+        <div class="col-span-12 fade-in-section fade-in-delay-3"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr);">
+            <!-- Model Metrics Panel -->
+            <div class="col-span-6">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="fw-bold mb-0">AI Model Performance (XGBoost)</h6>
+                        <span
+                            class="badge bg-{% if model_confidence == 'High' %}success{% elif model_confidence == 'Medium' %}warning{% else %}danger{% endif %} rounded-pill px-3 py-2">
+                            Confidence: {{ model_confidence }}
+                        </span>
+                    </div>
+                    {% if metrics %}
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div
+                                class="p-3 bg-opacity-10 bg-secondary rounded text-center h-100 border border-secondary border-opacity-25">
+                                <p class="text-secondary text-uppercase small fw-bold mb-1">ROC-AUC</p>
+                                <h4 class="fw-bolder mb-0">{{ "%.3f"|format(metrics.roc_auc) }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div
+                                class="p-3 bg-opacity-10 bg-secondary rounded text-center h-100 border border-secondary border-opacity-25">
+                                <p class="text-secondary text-uppercase small fw-bold mb-1">F1 Score</p>
+                                <h4 class="fw-bolder mb-0">{{ "%.3f"|format(metrics.f1) }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div
+                                class="p-3 bg-opacity-10 bg-secondary rounded text-center h-100 border border-secondary border-opacity-25">
+                                <p class="text-secondary text-uppercase small fw-bold mb-1">Precision</p>
+                                <h4 class="fw-bolder mb-0">{{ "%.3f"|format(metrics.precision) }}</h4>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div
+                                class="p-3 bg-opacity-10 bg-secondary rounded text-center h-100 border border-secondary border-opacity-25">
+                                <p class="text-secondary text-uppercase small fw-bold mb-1">Recall</p>
+                                <h4 class="fw-bolder mb-0">{{ "%.3f"|format(metrics.recall) }}</h4>
+                            </div>
+                        </div>
+
+                        <!-- Reliability & Confusion Matrix -->
+                        {% if metrics.reliability_score %}
+                        <div class="col-12 mt-4">
+                            <div
+                                class="p-3 bg-opacity-10 {% if metrics.reliability_score > 0.85 %}bg-success border-success{% elif metrics.reliability_score >= 0.75 %}bg-warning border-warning{% else %}bg-danger border-danger{% endif %} rounded border border-opacity-25">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0 fw-bold">Model Reliability Score</h6>
+                                    <h5 class="mb-0 fw-bolder">{{ "%.3f"|format(metrics.reliability_score) }}
+                                        <span class="badge bg-dark ms-2">{{ metrics.reliability_status }}</span>
+                                    </h5>
+                                </div>
+                                <h6 class="fw-bold mb-2 small text-secondary">Confusion Matrix Summary</h6>
+                                <div class="row g-2 text-center text-light small">
+                                    <div class="col-6">
+                                        <div class="p-2 bg-dark rounded border border-secondary border-opacity-25">
+                                            <span class="d-block text-secondary">True Negative</span><strong
+                                                class="fs-6">{{ metrics.tn }}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-dark rounded border border-secondary border-opacity-25">
+                                            <span class="d-block text-secondary">False Positive</span><strong
+                                                class="fs-6 text-danger">{{ metrics.fp }}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-dark rounded border border-secondary border-opacity-25">
+                                            <span class="d-block text-secondary">False Negative</span><strong
+                                                class="fs-6 text-danger">{{ metrics.fn }}</strong>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-dark rounded border border-secondary border-opacity-25">
+                                            <span class="d-block text-success">True Positive (Correct
+                                                Risk)</span><strong class="fs-6 text-success">{{ metrics.tp
+                                                }}</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% else %}
+                    <div
+                        class="alert alert-secondary mt-3 glass-panel border-secondary border-opacity-25 bg-dark bg-opacity-50 text-secondary">
+                        <i class="fas fa-info-circle me-2"></i> Metrics unavailable. Uploaded dataset must
+                        contain
+                        historical 'Churn' labels to evaluate model performance on new data.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Business ROI Simulator -->
+            <div class="col-span-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <h6 class="fw-bold mb-1">Retention ROI Simulator</h6>
+                        <p class="text-secondary small mb-4">Drag the slider to project revenue saved if
+                            strategic
+                            retention campaigns are successful on High-Risk core customers.</p>
+
+                        <div class="mb-4 text-center">
+                            <h2 class="fw-bolder text-primary mb-1 display-5"><span id="sliderOutput">50</span>%
+                            </h2>
+                            <span
+                                class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 text-uppercase tracking-widest rounded-pill">Target
+                                Success Rate</span>
+                        </div>
+
+                        <div class="px-2 mb-4">
+                            <input type="range" class="form-range custom-slider" id="roiSlider" min="0" max="100"
+                                value="50">
+                            <div class="d-flex justify-content-between text-secondary small mt-2 fw-bold">
+                                <span>0%</span>
+                                <span>100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 border-top border-secondary border-opacity-25 pt-4 mt-2">
+                        <div class="col-4 text-center border-end border-secondary border-opacity-25">
+                            <p class="text-secondary text-uppercase small fw-bold mb-1">Est. CLV</p>
+                            <h5 class="fw-bolder mb-0">${{ "%.0f"|format(biz.avg_clv) }}</h5>
+                        </div>
+                        <div class="col-4 text-center border-end border-secondary border-opacity-25">
+                            <p class="text-secondary text-uppercase small fw-bold mb-1">Assumed CAC</p>
+                            <h5 class="fw-bolder mb-0">${{ "%.0f"|format(biz.est_cac) }}</h5>
+                        </div>
+                        <div class="col-4 text-center">
+                            <p class="text-success text-uppercase small fw-bold mb-1">Projected Saved</p>
+                            <h5 class="fw-bolder text-success mb-0" id="projectedRevenueSaved">$0</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Executive Analytics Charts Row 1 -->
+        <div class="col-span-12 fade-in-section fade-in-delay-3"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr); margin-bottom: 24px;">
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Revenue Risk by Contract Type</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('contractChart', 'Risk_by_Contract.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="contractChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Revenue Exposure by Tenure Bucket</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('tenureChart', 'Revenue_Exposure_by_Tenure.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="tenureChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Cohort Churn Rate Analysis</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('cohortChart', 'Cohort_Churn.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="cohortChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Executive Analytics Charts Row 2 -->
+        <div class="col-span-12 fade-in-section fade-in-delay-4"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr); margin-bottom: 24px;">
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">CLV vs Risk Scatter Plot</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('scatterChart', 'CLV_vs_Risk.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Risk Heatmap (Tenure vs Monthly Charges)</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('heatmapChart', 'Risk_Heatmap.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="heatmapChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-4 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Top 10 Revenue Exposure Profiles</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('top10Chart', 'Top_10_Exposure.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="top10Chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- ML Advanced Validation Metrics Row 3 -->
+        <div class="col-span-12 fade-in-section fade-in-delay-5" id="mlMetricsPanel"
+            style="display: grid; gap: 24px; grid-template-columns: repeat(12, 1fr); margin-bottom: 24px;">
+            <div class="col-span-3 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Global SHAP Drivers</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('shapChart', 'Global_SHAP.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="shapChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-3 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Cumulative Gains Curve</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('gainChart', 'Gain_Curve.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="gainChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-3 glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Lift Chart</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('liftChart', 'Lift_Chart.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="liftChart"></canvas>
+                </div>
+            </div>
+            <div class="col-span-3 glass-card p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="fw-bold mb-0">Precision-Recall Curve</h6>
+                    <button class="btn btn-sm btn-outline-secondary border-0 p-1"
+                        onclick="exportChart('prChart', 'Precision_Recall.png')" title="Export PNG"
+                        style="line-height: 1;"><i class="fas fa-download"></i></button>
+                </div>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="prChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Row -->
+        <div class="col-span-12 fade-in-section fade-in-delay-4" style="grid-column: span 12;">
+            <div class="glass-card shadow-sm">
+                <div
+                    class="bg-opacity-25 bg-secondary border-bottom border-secondary border-opacity-25 py-3 px-4 d-flex justify-content-between align-items-center rounded-top">
+                    <h6 class="fw-bold mb-0"><i class="fas fa-exclamation-circle text-danger me-2"></i>
+                        Critical Retention Targets (Top 200)</h6>
+                    <span
+                        class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-3 py-2">High
+                        Priority Focus</span>
+                </div>
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table id="highRiskTable" class="table table-hover mb-0 align-middle w-100 theme-table">
+                            <thead class="text-secondary">
+                                <tr>
+                                    <th class="ps-4">Customer ID</th>
+                                    <th>Priority Score <i class="fas fa-info-circle text-muted ms-1"
+                                            data-bs-toggle="tooltip" data-bs-placement="top"
+                                            title="Priority Score = CLV × Churn Probability. Helps rank intervention urgency."></i>
+                                    </th>
+                                    <th>Risk %</th>
+                                    <th>CLV</th>
+                                    <th>Rev at Risk</th>
+                                    <th>Tenure</th>
+                                    <th>Suggested Strategy</th>
+                                    <th>Top 5 Risk Factors (SHAP)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cust in top_high_risk %}
+                                <tr>
+                                    <td class="ps-4 fw-bold">{{ cust.CustomerID }}</td>
+                                    <td data-order="{{ cust.Priority_Score }}">
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-bolder text-warning">{{
+                                                "%.0f"|format(cust.Priority_Score)
+                                                }}</span>
+                                        </div>
+                                    </td>
+                                    <td data-order="{{ cust.Churn_Probability }}">
+                                        <div class="d-flex align-items-center">
+                                            <span class="fw-bold me-2">{{ "%.1f"|format(cust.Churn_Probability *
+                                                100) }}%</span>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold" data-order="{{ cust.CLV }}">${{
+                                        "%.0f"|format(cust.CLV) }}</td>
+                                    <td class="fw-bold text-danger" data-order="{{ cust.Revenue_at_Risk }}">${{
+                                        "%.0f"|format(cust.Revenue_at_Risk) }}</td>
+                                    <td class="text-secondary" data-order="{{ cust.tenure }}">{{ cust.tenure }}
+                                        mo
+                                    </td>
+                                    <td class="text-info fw-medium">{{ cust.Suggested_Action }}</td>
+                                    <td class="text-muted small">{{ cust.Top_Risk_Factors }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Static Footer -->
+        <footer
+            class="col-span-12 mt-4 pt-4 pb-2 border-top border-secondary border-opacity-25 text-center text-muted small fade-in-section"
+            style="grid-column: span 12;">
+            <div class="container d-flex justify-content-center flex-wrap align-items-center gap-3">
+                <span><i class="fas fa-robot text-primary opacity-75 me-1"></i> AI Model: <span
+                        class="text-light">XGBoost</span></span>
+                <span class="text-secondary opacity-25">|</span>
+                <span><i class="fas fa-database text-info opacity-75 me-1"></i> Dataset: <span class="text-light">Telco
+                        Customer Churn</span></span>
+                <span class="text-secondary opacity-25">|</span>
+                <span><i class="fas fa-users text-success opacity-75 me-1"></i> Records: <span class="text-light">{{
+                        total_customers }}</span></span>
+                <span class="text-secondary opacity-25">|</span>
+                <span><i class="fas fa-clock text-warning opacity-75 me-1"></i> Last Updated: <span
+                        class="text-light">{{ upload_date }}</span></span>
+            </div>
+        </footer>
+
+        <!-- jQuery -->
+        <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+        <!-- DataTables -->
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+        <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <script>
+            window.appCharts = [];
+
+            // Global Chart Export Function
+            window.exportChart = function (canvasId, fileName) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+
+                // Create temporary hyperlink, encode canvas to b64 PNG, and trigger download
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            };
+            // Fetch Chart Data from Flask API Endpoint
+            fetch('/api/chart-data')
+                .then(response => response.json())
+                .then(data => {
+
+                    const docStyle = getComputedStyle(document.documentElement);
+                    const textColor = docStyle.getPropertyValue('--text-secondary').trim() || '#adb5bd';
+                    const gridColor = docStyle.getPropertyValue('--chart-grid').trim() || 'rgba(255,255,255,0.05)';
+
+                    // Shared Styling Config
+                    Chart.defaults.color = textColor;
+                    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+
+                    // Helper to push charts
+                    const registerChart = (ctx, config) => {
+                        const chart = new Chart(ctx, config);
+                        window.appCharts.push(chart);
+                        return chart;
+                    };
+
+                    // 1. Contract Chart
+                    registerChart(document.getElementById('contractChart'), {
+                        type: 'bar',
+                        data: {
+                            labels: data.contract.labels,
+                            datasets: [{ label: 'Revenue at Risk', data: data.contract.data, backgroundColor: 'rgba(220, 53, 69, 0.8)', borderRadius: 4 }]
+                        },
+                        options: {
+                            responsive: true, maintainAspectRatio: false, plugins: {
+                                legend: { display: false },
+                                tooltip: { callbacks: { label: function (context) { return '$' + context.parsed.y.toLocaleString(); } } }
+                            }, scales: {
+                                y: { title: { display: true, text: 'Revenue at Risk ($)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return '$' + value; } } },
+                                x: { title: { display: true, text: 'Contract Type' }, grid: { display: false } }
+                            }
+                        }
+                    });
+
+                    // 2. Tenure Chart
+                    if (data.tenure_dist) {
+                        registerChart(document.getElementById('tenureChart'), {
+                            type: 'bar',
+                            data: {
+                                labels: data.tenure_dist.labels,
+                                datasets: [{ label: 'Revenue at Risk', data: data.tenure_dist.data, backgroundColor: 'rgba(255, 193, 7, 0.8)', borderRadius: 4 }]
+                            },
+                            options: {
+                                responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: { callbacks: { label: function (context) { return '$' + context.parsed.y.toLocaleString(); } } }
+                                }, scales: {
+                                    y: { title: { display: true, text: 'Revenue at Risk ($)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return '$' + value; } } },
+                                    x: { title: { display: true, text: 'Tenure Cohort (Months)' }, grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    // 3. Cohort Churn Chart
+                    if (data.cohort_churn) {
+                        registerChart(document.getElementById('cohortChart'), {
+                            type: 'bar',
+                            data: {
+                                labels: data.cohort_churn.labels,
+                                datasets: [{ label: 'Avg Churn Risk %', data: data.cohort_churn.data, backgroundColor: 'rgba(220, 53, 69, 0.8)', borderRadius: 4 }]
+                            },
+                            options: {
+                                responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        callbacks: {
+                                            title: function (context) { return 'Tenure: ' + context[0].label; },
+                                            label: function (context) {
+                                                const idx = context.dataIndex;
+                                                const churn = context.parsed.y.toFixed(1) + '%';
+                                                const cust = data.cohort_churn.customers[idx];
+                                                const rev = '$' + (data.cohort_churn.revenue[idx] / 1000).toFixed(0) + 'k';
+                                                return [
+                                                    `Avg churn risk: ${churn}`,
+                                                    `Customers: ${cust}`,
+                                                    `Revenue exposure: ${rev}`
+                                                ];
+                                            }
+                                        }
+                                    }
+                                }, scales: {
+                                    y: { title: { display: true, text: 'Avg Churn Risk (%)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return value + '%'; } } },
+                                    x: { title: { display: true, text: 'Tenure Cohort (Months)' }, grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    // 4. Scatter
+                    if (data.scatter) {
+                        registerChart(document.getElementById('scatterChart'), {
+                            type: 'bubble',
+                            data: { datasets: [{ label: 'Risk Profile', data: data.scatter, backgroundColor: 'rgba(220, 53, 69, 0.6)', borderColor: 'rgba(220, 53, 69, 1)' }] },
+                            options: {
+                                responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: { callbacks: { label: function (context) { return `Prob: ${context.parsed.x.toFixed(1)}%, CLV: $${context.parsed.y.toLocaleString()}`; } } }
+                                }, scales: {
+                                    x: { title: { display: true, text: 'Churn Prob (%)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return value + '%'; } } },
+                                    y: { title: { display: true, text: 'CLV ($)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return '$' + value; } } }
+                                }
+                            }
+                        });
+                    }
+
+                    // 5. Heatmap (Bubble Grid)
+                    if (data.heatmap && data.heatmap.xLabels) {
+                        registerChart(document.getElementById('heatmapChart'), {
+                            type: 'bubble',
+                            data: { datasets: [{ label: 'Risk %', data: data.heatmap.data, backgroundColor: 'rgba(255, 193, 7, 0.7)' }] },
+                            options: {
+                                responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: { callbacks: { label: function (context) { return `Avg Risk: ${context.raw.r.toFixed(1)}%`; } } }
+                                },
+                                scales: {
+                                    x: { type: 'category', labels: data.heatmap.xLabels, title: { display: true, text: 'Customer Tenure (Months)' }, grid: { display: false } },
+                                    y: { type: 'category', labels: data.heatmap.yLabels, title: { display: true, text: 'Monthly Charges ($)' }, grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    // 6. Top 10
+                    if (data.top10) {
+                        registerChart(document.getElementById('top10Chart'), {
+                            type: 'bar',
+                            data: { labels: data.top10.labels, datasets: [{ label: 'Revenue Exposure', data: data.top10.data, backgroundColor: 'rgba(25, 135, 84, 0.8)', borderRadius: 4 }] },
+                            options: {
+                                indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: { callbacks: { label: function (context) { return '$' + context.parsed.x.toLocaleString(); } } }
+                                }, scales: {
+                                    x: { title: { display: true, text: 'Revenue Exposure ($)' }, grid: { color: gridColor }, ticks: { callback: function (value) { return '$' + value; } } },
+                                    y: { title: { display: true, text: 'Customer ID' }, grid: { display: false } }
+                                }
+                            }
+                        });
+                    }
+
+                    // 7. SHAP
+                    if (data.shap && data.shap.labels) {
+                        registerChart(document.getElementById('shapChart'), {
+                            type: 'bar',
+                            data: { labels: data.shap.labels, datasets: [{ label: 'Impact', data: data.shap.data, backgroundColor: 'rgba(13, 110, 253, 0.8)', borderRadius: 4 }] },
+                            options: {
+                                indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: {
+                                    legend: { display: false },
+                                    tooltip: {
+                                        callbacks: {
+                                            title: function () { return ''; },
+                                            label: function (context) {
+                                                const feature = context.label;
+                                                const val = context.parsed.x.toFixed(2);
+                                                return [
+                                                    `Feature: ${feature}`,
+                                                    `Impact on churn probability: +${val}`,
+                                                    `Interpretation: Extreme profile diverges retention risk`
+                                                ];
+                                            }
+                                        }
+                                    }
+                                }, scales: { x: { title: { display: true, text: 'Mean Absolute SHAP Value' }, grid: { color: gridColor } }, y: { title: { display: true, text: 'Feature' }, grid: { display: false } } }
+                            }
+                        });
+                    }
+
+                    // 8. Gain
+                    if (data.gain && data.gain.length > 0) {
+                        registerChart(document.getElementById('gainChart'), {
+                            type: 'line',
+                            data: { labels: data.percentages.map(v => v.toFixed(0) + '%'), datasets: [{ label: 'Gain Curve', data: data.gain, borderColor: '#198754', tension: 0.1 }] },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Cumulative Gain (%)' }, min: 0, max: 100, grid: { color: gridColor } }, x: { title: { display: true, text: '% of Samples' }, grid: { display: false } } } }
+                        });
+                    }
+
+                    // 9. Lift
+                    if (data.lift && data.lift.length > 0) {
+                        registerChart(document.getElementById('liftChart'), {
+                            type: 'line',
+                            data: { labels: data.percentages.map(v => v.toFixed(0) + '%'), datasets: [{ label: 'Lift Curve', data: data.lift, borderColor: '#0dcaf0', tension: 0.1 }] },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Lift Ratio' }, grid: { color: gridColor } }, x: { title: { display: true, text: '% of Samples' }, grid: { display: false } } } }
+                        });
+                    }
+
+                    // 10. PR Curve
+                    if (data.pr_curve && data.pr_curve.precision) {
+                        const step = Math.max(1, Math.floor(data.pr_curve.precision.length / 20));
+                        registerChart(document.getElementById('prChart'), {
+                            type: 'line',
+                            data: {
+                                labels: data.pr_curve.recall.filter((_, i) => i % step === 0).map(v => v.toFixed(2)),
+                                datasets: [{ label: 'Precision', data: data.pr_curve.precision.filter((_, i) => i % step === 0), borderColor: '#ffc107', tension: 0.4 }]
+                            },
+                            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: 'Precision' }, min: 0, max: 1, grid: { color: gridColor } }, x: { title: { display: true, text: 'Recall' }, grid: { display: false } } } }
+                        });
+                    }
+
+                });
+
+            // Initialize Bootstrap Tooltips
+            document.addEventListener("DOMContentLoaded", () => {
+                const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+                const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+            });
+
+            // ROI Simulator Logic
+            document.addEventListener("DOMContentLoaded", () => {
+                const rawHighRiskRevenueStr = "{{ high_risk_revenue }}".replace(/,/g, '');
+                const highRiskRevenue = parseFloat(rawHighRiskRevenueStr) || 0;
+
+                const slider = document.getElementById('roiSlider');
+                const sliderOutput = document.getElementById('sliderOutput');
+                const projectedNav = document.getElementById('projectedRevenueSaved');
+                const kpiRoiValue = document.getElementById('roiValue');
+                const kpiRoiSubtitle = document.getElementById('roiSubtitle');
+
+                function updateROI() {
+                    const percentage = slider.value;
+                    sliderOutput.textContent = percentage;
+
+                    const recovered = highRiskRevenue * (percentage / 100);
+
+                    // Format to currency
+                    const formattedRecovery = new Intl.NumberFormat('en-US', {
+                        style: 'currency',
+                        currency: 'USD',
+                        maximumFractionDigits: 0
+                    }).format(recovered);
+
+                    projectedNav.textContent = formattedRecovery;
+                    kpiRoiValue.textContent = formattedRecovery;
+                    kpiRoiSubtitle.textContent = `Based on ${percentage}% Retention`;
+                }
+
+                // Init and Add Listener
+                if (slider) {
+                    slider.addEventListener('input', updateROI);
+                    updateROI();
+                }
+                // DataTables Initialization
+                $('#highRiskTable').DataTable({
+                    "order": [[1, "desc"]], // Sort by Risk % descending
+                    "pageLength": 20,
+                    "lengthMenu": [10, 20, 50, 200],
+                    "language": {
+                        "search": "Filter Target Segments:",
+                        "lengthMenu": "Show _MENU_ records",
+                        "info": "Showing _START_ to _END_ of _TOTAL_ critical targets"
+                    },
+                    "dom": "<'row mb-3'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 d-flex justify-content-end'f>>" +
+                        "<'row'<'col-sm-12'tr>>" +
+                        "<'row mt-3'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+                    "createdRow": function (row, data, dataIndex) {
+                        // Extract risk percentage from HTML payload for conditional formatting
+                        const riskHtml = data[1];
+                        const riskMatch = riskHtml.match(/([0-9.]+)%/);
+                        if (riskMatch && parseFloat(riskMatch[1]) > 90) {
+                            $(row).addClass('bg-danger bg-opacity-10 border-danger');
+                            $('td', row).eq(1).find('span').addClass('text-danger');
+                        } else if (riskMatch && parseFloat(riskMatch[1]) > 75) {
+                            $('td', row).eq(1).find('span').addClass('text-warning');
+                        } else {
+                            $('td', row).eq(1).find('span').addClass('text-primary');
+                        }
+                    }
+                });
+
+            });
+
+            // PDF Export Logic (Backend ReportLab Trigger)
+            document.getElementById('downloadPdfBtn').addEventListener('click', function () {
+                const btn = this;
+                const originalHtml = btn.innerHTML;
+
+                // Show loading spinner
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Generating...';
+                btn.classList.add('disabled');
+
+                // Hit the backed ReportLab PDF Generator sequence
+                window.location.href = '/generate-summary';
+
+                // Revert button after a short delay since it's a file download that doesn't navigate away
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('disabled');
+                }, 3000);
+            });
+
+            // 1. Block Context Menu (Right-Click) Globally
+            document.addEventListener('contextmenu', event => event.preventDefault());
+
+            // 2. Enterprise Dark/Light Theme Engine
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const themeIcon = themeBtn.querySelector('i');
+
+            function setTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-bs-theme', theme); // Ensure Bootstrap 5 elements swap
+                localStorage.setItem('enterprise_theme', theme);
+                if (theme === 'light') {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                } else {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                }
+
+                // Redraw internal chart configurations live
+                setTimeout(() => {
+                    const docStyle = getComputedStyle(document.documentElement);
+                    const textColor = docStyle.getPropertyValue('--text-secondary').trim() || '#adb5bd';
+                    const gridColor = docStyle.getPropertyValue('--chart-grid').trim() || 'rgba(255,255,255,0.05)';
+                    Chart.defaults.color = textColor;
+
+                    if (window.appCharts && window.appCharts.length > 0) {
+                        window.appCharts.forEach(chart => {
+                            if (chart.options.scales.x && chart.options.scales.x.grid) chart.options.scales.x.grid.color = gridColor;
+                            if (chart.options.scales.y && chart.options.scales.y.grid) chart.options.scales.y.grid.color = gridColor;
+                            chart.update();
+                        });
+                    }
+                }, 50);
+            }
+
+            // Initialize theme on load
+            const savedTheme = localStorage.getItem('enterprise_theme') || 'dark';
+            setTheme(savedTheme);
+
+            themeBtn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme') || 'dark';
+                setTheme(current === 'light' ? 'dark' : 'light');
+            });
+
+        </script>
+
+</body>
+
+</html>

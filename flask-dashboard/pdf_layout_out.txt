@@ -1,0 +1,109 @@
+Total pages: 7
+
+--- PAGE 1 ---
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 1 - Genera
+TEXT Y:[51.0 to 133.0] -> AI-Powered Customer Churn Intelligence Report
+TEXT Y:[142.3 to 167.1] -> Enterprise Predictive Risk & Revenue Exposure Repo
+TEXT Y:[196.9 to 216.2] -> Date Generated: March 05, 2026 - 03:24
+TEXT Y:[239.6 to 315.9] -> Total Customers Analyzed Total Revenue at Risk 7,0
+TEXT Y:[352.6 to 428.9] -> High Priority Accounts Potential Recovery (50%) 1,
+TEXT Y:[458.7 to 547.2] -> Report Overview: risk, identifying critical accoun
+TEXT Y:[563.2 to 669.6] -> Key Report Highlights: • Comprehensive analysis of
+TEXT Y:[678.2 to 697.4] -> Prepared for Executive Review
+TEXT Y:[728.8 to 742.6] -> Confidential - Internal Use Only
+
+--- PAGE 2 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 2 - Genera
+TEXT Y:[44.6 to 72.1] -> 1. Executive Summary
+TEXT Y:[86.1 to 138.7] -> This report outlines the current revenue exposure 
+TEXT Y:[147.3 to 217.8] -> The predictive model demonstrates strong discrimin
+TEXT Y:[248.5 to 292.5] -> Executive Insight
+TEXT Y:[248.7 to 301.2] -> 68% of total revenue risk originates from Month-to
+TEXT Y:[320.7 to 355.2] -> Targeting this segment alone can recover over $565
+TEXT Y:[419.2 to 446.7] -> 2. Key Performance Indicators
+TEXT Y:[468.9 to 482.7] -> Total Customers High Priority Targets Total Revenu
+TEXT Y:[496.5 to 518.5] -> 7,043 1,460 $1,655,750 $564,916
+TEXT Y:[563.5 to 688.0] -> Analytical Methodology: learning approach, specifi
+TEXT Y:[700.3 to 734.8] -> Strategic Importance: surfaced in this report act 
+
+--- PAGE 3 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 3 - Genera
+TEXT Y:[45.1 to 115.6] -> teams to proactively mitigate revenue attrition be
+TEXT Y:[127.9 to 234.4] -> Dataset Health & Integration: uploaded customer re
+TEXT Y:[287.0 to 314.5] -> 3. Risk Distribution & Analytics
+IMAGE Y:[332.4 to 505.2] H:172.8
+IMAGE Y:[332.4 to 505.2] H:172.8
+IMAGE Y:[523.2 to 696.0] H:172.8
+IMAGE Y:[523.2 to 696.0] H:172.8
+
+--- PAGE 4 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 4 - Genera
+IMAGE Y:[49.0 to 221.8] H:172.8
+IMAGE Y:[49.0 to 221.8] H:172.8
+TEXT Y:[287.0 to 314.5] -> 4. Board-Level Strategic Actions
+TEXT Y:[336.3 to 402.3] -> Convert Immediate Flight Risks
+TEXT Y:[345.5 to 393.8] -> Impact: amongst M2M contracts with immediate 1-yea
+TEXT Y:[429.1 to 473.1] -> Deploy Premium Support Bundles
+TEXT Y:[435.3 to 467.6] -> Impact: Tech Support to high-risk profiles, increa
+TEXT Y:[499.9 to 565.9] -> Lifecycle Intervention Program
+TEXT Y:[509.1 to 557.4] -> Impact: onboarding follow-ups, reducing highest pr
+TEXT Y:[592.7 to 636.7] -> Capex Budget Reallocation
+TEXT Y:[598.9 to 631.2] -> Impact: Top-10 High-Risk enterprise profiles to de
+
+--- PAGE 5 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 5 - Genera
+TEXT Y:[44.6 to 98.1] -> 5. Top 15 High-Value Customers with Critical Churn
+TEXT Y:[120.3 to 134.1] -> Customer ID Risk % % of Total Risk Revenue at Risk
+TEXT Y:[148.2 to 168.0] -> 3643-AHCFP 99.9% 0.1% $1,146.25
+TEXT Y:[182.2 to 202.0] -> 2454-RPBRZ 99.9% 0.1% $1,175.99
+TEXT Y:[216.2 to 236.0] -> 8168-UQWWF 99.9% 0.1% $1,172.95
+TEXT Y:[250.2 to 270.0] -> 2865-TCHJW 99.9% 0.1% $1,069.22
+TEXT Y:[284.2 to 304.0] -> 9061-TIHDA 99.7% 0.1% $1,140.00
+TEXT Y:[318.2 to 338.0] -> 9497-QCMMS 99.7% 0.1% $1,119.46
+TEXT Y:[352.2 to 372.0] -> 7779-LGOVN 99.7% 0.1% $1,036.88
+TEXT Y:[386.2 to 406.0] -> 9300-AGZNL 99.7% 0.1% $1,124.79
+TEXT Y:[420.2 to 440.0] -> 4315-MURBD 99.7% 0.1% $1,183.08
+TEXT Y:[454.2 to 474.0] -> 7029-RPUAV 99.6% 0.1% $1,201.16
+TEXT Y:[488.2 to 508.0] -> 7526-BEZQB 99.6% 0.1% $1,148.32
+TEXT Y:[522.2 to 542.0] -> 7206-GZCDC 99.6% 0.0% $827.86
+TEXT Y:[556.2 to 576.0] -> 5178-LMXOP 99.6% 0.1% $1,136.82
+TEXT Y:[590.2 to 610.0] -> 0679-IDSTG 99.6% 0.0% $827.49
+TEXT Y:[624.2 to 644.0] -> 7216-EWTRS 99.6% 0.1% $1,204.43
+TEXT Y:[658.3 to 672.1] -> TOTAL EXPOSURE (TOP 15) 1.0% $16,514.72
+TEXT Y:[692.5 to 727.0] -> Insight: the organization. These targets exhibit a
+
+--- PAGE 6 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 6 - Genera
+TEXT Y:[45.1 to 115.6] -> with a disproportionate concentration of Monthly R
+TEXT Y:[175.4 to 202.9] -> 6. Financial Impact Scenario Modeling
+TEXT Y:[216.7 to 238.7] -> Revenue Recovery Sensitivity Analysis
+TEXT Y:[251.9 to 268.4] -> Projected revenue saved under different campaign e
+TEXT Y:[288.9 to 302.7] -> Retention Success Rate Projected Revenue Saved
+TEXT Y:[316.7 to 333.2] -> 25% Target $282,458
+TEXT Y:[350.8 to 367.3] -> 50% Target (Baseline) $564,916
+TEXT Y:[384.7 to 401.2] -> 75% Target $847,374
+TEXT Y:[418.7 to 435.2] -> 100% Best Case $1,129,833
+TEXT Y:[455.5 to 544.0] -> Strategic Recovery Potential: based on varying deg
+
+--- PAGE 7 ---
+TEXT Y:[12.4 to 24.8] -> AI-Powered Customer Churn Intelligence Report Marc
+TEXT Y:[752.3 to 764.7] -> Confidential - For Executive Use Only - 7 - Genera
+TEXT Y:[44.6 to 72.1] -> 7. AI Discriminative Performance
+TEXT Y:[85.9 to 107.9] -> Validation Metrics (Test Dataset)
+TEXT Y:[140.1 to 153.9] -> ROC-AUC Precision Recall F1 Score
+TEXT Y:[168.0 to 181.8] -> 0.946 0.826 0.752 0.787
+TEXT Y:[198.8 to 251.0] -> Model Reliability Score: 0.867 Interpretation: The
+TEXT Y:[311.0 to 338.5] -> 8. Executive Implementation Roadmap
+TEXT Y:[352.3 to 374.3] -> Next Steps & Timeline
+TEXT Y:[398.4 to 414.9] -> Phase 1: Immediate Triage (Days 1-7)
+TEXT Y:[420.0 to 472.2] -> Mobilize the Customer Success team to execute pers
+TEXT Y:[484.8 to 501.3] -> Phase 2: Structural Adjustments (Days 14-30)
+TEXT Y:[506.4 to 540.6] -> Modify the onboarding sequences for Month-to-Month
+TEXT Y:[553.2 to 569.7] -> Phase 3: Model Calibration & Tracking (Days 30-90)
+TEXT Y:[574.8 to 609.0] -> Establish a feedback loop logging retention succes
+TEXT Y:[632.5 to 646.3] -> End of Customer Intelligence Report.

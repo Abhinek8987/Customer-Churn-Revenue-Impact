@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Intelligence Upload</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="text-light d-flex align-items-center justify-content-center vh-100"
+    style="margin: 0; padding: 0; overflow: hidden;">
+    <div class="container d-flex flex-column align-items-center justify-content-center w-100">
+        <div class="glass-card p-5 text-center position-relative w-100" style="max-width: 700px;">
+
+            <div class="position-relative z-index-1">
+                <h1 class="display-6 fw-bolder text-light mb-2 tracking-tight">Enterprise Intelligence</h1>
+                <p class="text-secondary fs-6 mb-4">Upload your customer dataset to run the XGBoost Churn Analytics
+                    Engine &
+                    SHAP Explainer.</p>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible bg-{{ category }} bg-opacity-10 border-{{ category }} border-opacity-25 text-{{ category }} fade show text-start rounded-4"
+                    role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"
+                        aria-label="Close"></button>
+                </div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <!-- Drag & Drop Upload Form -->
+                <form action="/" method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div id="dropZone"
+                        class="border border-2 border-secondary border-dashed rounded-4 p-4 mb-4 upload-input position-relative d-flex flex-column justify-content-center align-items-center"
+                        style="cursor: pointer; border-style: dashed !important; transition: all 0.3s ease; min-height: 250px;">
+
+                        <input type="file" id="csvFile" name="file" accept=".csv, .xls, .xlsx" required
+                            class="position-absolute w-100 h-100 top-0 start-0 opacity-0" style="cursor: pointer;">
+
+                        <div id="dropContent" class="d-flex flex-column align-items-center pointer-events-none">
+                            <div class="bg-dark rounded-circle p-3 mb-2 shadow-inner d-inline-flex">
+                                <i class="fas fa-cloud-upload-alt fa-2x text-secondary" id="uploadIcon"></i>
+                            </div>
+                            <h4 class="fs-5 fw-bold text-light mb-1" id="dropTitle">Drag & drop your CSV or Excel file
+                                here</h4>
+                            <p class="text-secondary small mb-0">or click to browse local files</p>
+                        </div>
+
+                        <div id="fileSelectedContent" class="d-none flex-column align-items-center pointer-events-none">
+                            <div class="bg-success bg-opacity-25 text-success rounded-circle p-3 mb-2 d-inline-flex">
+                                <i class="fas fa-check-circle fa-2x"></i>
+                            </div>
+                            <h4 class="fs-5 fw-bold text-light mb-1" id="fileNameDisplay">filename.csv</h4>
+                            <p class="text-secondary small mb-0">Ready for deep execution</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="text-secondary small text-start mb-4 bg-dark bg-opacity-50 p-3 rounded-3 border border-secondary border-opacity-25">
+                        <i class="fas fa-info-circle text-primary me-2"></i>
+                        <strong>Required Columns:</strong> <code>tenure</code>, <code>MonthlyCharges</code>,
+                        <code>Contract</code>, <code>InternetService</code>, <code>TechSupport</code>,
+                        <code>Churn</code>
+                    </div>
+
+                    <button type="submit"
+                        class="btn btn-primary btn-lg w-100 fw-bold shadow-lg rounded-3 py-2 d-flex justify-content-center align-items-center"
+                        id="submitBtn" disabled>
+                        <span>Generate Executive Dashboard</span>
+                        <i class="fas fa-arrow-right ms-2 opacity-75"></i>
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loadingOverlay" class="d-none mt-4 text-center">
+                    <div class="spinner-border text-primary shadow mb-2" role="status"
+                        style="width: 2rem; height: 2rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <div class="text-primary fw-bold text-sm animate-pulse">Running ML Pipeline & SHAP Explainer...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('csvFile');
+        const dropContent = document.getElementById('dropContent');
+        const fileSelectedContent = document.getElementById('fileSelectedContent');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        // Drag & Drop Styling
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-primary');
+                dropZone.style.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-primary');
+                dropZone.style.backgroundColor = '';
+            });
+        });
+
+        // File Selection Logic
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files.length > 0) {
+                const file = this.files[0];
+                const validExtensions = ['.csv', '.xls', '.xlsx'];
+                if (validExtensions.some(ext => file.name.toLowerCase().endsWith(ext))) {
+                    dropContent.classList.add('d-none');
+                    fileSelectedContent.classList.remove('d-none');
+                    fileSelectedContent.classList.add('d-flex');
+                    fileNameDisplay.textContent = file.name;
+                    submitBtn.disabled = false;
+                } else {
+                    alert('Please upload a valid CSV or Excel file.');
+                    this.value = ''; // Reset
+                }
+            }
+        });
+
+        // Form Submit Logic
+        uploadForm.addEventListener('submit', function () {
+            submitBtn.classList.add('d-none');
+            document.getElementById('loadingOverlay').classList.remove('d-none');
+        });
+
+        // Block Context Menu (Right-Click) Globally
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // Apply Global Theme
+        const savedTheme = localStorage.getItem('enterprise_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.documentElement.setAttribute('data-bs-theme', savedTheme);
+    </script>
+</body>
+
+</html>
